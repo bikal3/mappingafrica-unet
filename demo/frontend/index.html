@@ -7,13 +7,11 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
     <script>
-      // Apply the saved theme, or the OS preference, before first paint so the page never flashes.
+      // Apply the saved theme, or light by default, before first paint so the page never flashes.
       (function () {
         var theme = null;
         try { theme = localStorage.getItem("theme"); } catch (e) {}
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
+        if (theme !== "dark") theme = "light";
         document.documentElement.dataset.theme = theme;
       })();
     </script>

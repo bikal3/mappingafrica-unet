@@ -4,7 +4,7 @@
 
 /* Theme palette. The slate scale is read through these variables (see
    tailwind.config.js), so the components never name a theme. index.html sets
-   data-theme before first paint. Dark is the default. */
+   data-theme before first paint (light unless the visitor picked dark). */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
