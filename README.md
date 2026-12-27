@@ -23,6 +23,17 @@ This project covers two tasks:
 | UNet Test Pixel Accuracy | 81.79% |
 | UNet Test mIoU | 43.31% |
 
+Per class on the 50 test tiles (IoU), against the base network before fine-tuning:
+
+| Class | Base | Fine-tuned |
+|---|---|---|
+| Non-field | 0.696 | 0.786 |
+| Field interior | 0.511 | 0.513 |
+| Field boundary | 0.000 | 0.000 |
+
+The boundary class is never predicted, which is what holds the mean down. Labelling
+everything non-field would score 68.5% pixel accuracy.
+
 Training ran for 10 epochs with Adam (lr=1e-4) and CrossEntropyLoss on 500 samples.
 
 ---
@@ -48,7 +59,7 @@ Training ran for 10 epochs with Adam (lr=1e-4) and CrossEntropyLoss on 500 sampl
 | Fine-tune train | 500 |
 | Fine-tune validate | 100 |
 | Fine-tune test | 50 |
-| Original training set | 4,005 |
+| Base training set | 3,203 (35 countries) |
 
 - **Image size**: 256×256 pixels, 4 spectral channels
 - **Region**: Zambia (ZM)
@@ -90,6 +101,7 @@ mappingafrica-unet/
     │   │   └── components/
     │   └── public/images/             # Pre-converted WebP tiles for static deploy
     ├── convert_images.py              # Converts .tif → WebP for static site
+    ├── export_site_data.py           # Measures scores, exports activation maps for the diagram
     ├── make_og_image.py               # Builds the social preview image
     ├── check_consistency.py           # Verifies displayed figures vs shipped images
     ├── start.sh                       # Starts both servers (macOS/Linux)
@@ -136,8 +148,8 @@ cd demo/frontend && npm run lint     # ESLint
 python demo/check_consistency.py     # figures vs the shipped image files
 ```
 
-`check_consistency.py` asserts that the class colours, class shares, sample list
-and training metrics agree across `src/data/project.js`, `demo/api/main.py`,
+`check_consistency.py` asserts that the class colours, class shares, sample list,
+per-tile scores and training metrics agree across `src/data/project.js`, `demo/api/main.py`,
 `demo/convert_images.py` and the mask images themselves. CI runs both on every
 push and pull request, and again before any deploy.
 
@@ -145,6 +157,7 @@ push and pull request, and again before any deploy.
 
 ```powershell
 conda run -n torch-env python demo/convert_images.py
+conda run -n torch-env python demo/export_site_data.py   # also needs both checkpoints and SciPy
 ```
 
 ---
@@ -156,7 +169,7 @@ conda run -n torch-env python demo/convert_images.py
 | Model | PyTorch, UNet |
 | Data I/O | rasterio, NumPy, Pillow |
 | Backend (local) | FastAPI, uvicorn |
-| Frontend | React, Vite, Tailwind CSS, Recharts |
+| Frontend | React, Vite, Tailwind CSS |
 | Deploy | GitHub Actions, GitHub Pages |
 | Images | WebP: lossy q85 for satellite, lossless for masks |
 | Checks | ESLint, `check_consistency.py` |

@@ -140,8 +140,7 @@ def get_metrics():
             "mnist_accuracy": 0.9899,
         },
         "dataset": {
-            "total_train": 4005,
-            "total_labels": 4001,
+            "base_train": 3203,
             "finetune_train": 500,
             "finetune_val": 100,
             "finetune_test": 50,
