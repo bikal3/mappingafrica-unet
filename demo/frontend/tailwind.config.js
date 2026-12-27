@@ -1,28 +1,20 @@
-// The slate scale reads from CSS variables (see src/index.css), so the same
-// slate-* classes render the dark or the light palette depending on the theme.
-const slate = (shade) => `rgb(var(--slate-${shade}) / <alpha-value>)`;
+// Colours are CSS variables (see src/index.css), so one class serves both themes.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        slate: {
-          50: slate(50),
-          100: slate(100),
-          200: slate(200),
-          300: slate(300),
-          400: slate(400),
-          500: slate(500),
-          600: slate(600),
-          700: slate(700),
-          800: slate(800),
-          900: slate(900),
-          950: slate(950),
-        },
+        paper: v("paper"), band: v("band"), ink: v("ink"), muted: v("muted"), line: v("line"),
+        frozen: v("frozen"), neck: v("neck"), trained: v("trained"), before: v("before"),
+      },
+      fontFamily: {
+        serif: ['"Vollkorn Variable"', "Georgia", "serif"],
+        sans: ['"Cabin Variable"', '"Gill Sans"', "sans-serif"],
       },
     },
   },
   plugins: [],
-}
+};

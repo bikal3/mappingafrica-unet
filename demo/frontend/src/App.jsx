@@ -1,56 +1,74 @@
-import { lazy, Suspense } from "react";
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import ArchitectureSection from "./components/ArchitectureSection";
-import FineTuneSection from "./components/FineTuneSection";
-import PredictionsGallery from "./components/PredictionsGallery";
+import { useState } from "react";
+import { Hero, Problem, Data } from "./components/Intro";
+import Architecture from "./components/Architecture";
+import Results from "./components/Results";
+import Compare from "./components/Compare";
 
-// These two are the only components that pull in recharts, which is most of the
-// bundle. Splitting them out keeps it off the critical path for a page that is
-// mostly static text above the fold.
-const DatasetSection = lazy(() => import("./components/DatasetSection"));
-const ResultsSection = lazy(() => import("./components/ResultsSection"));
+const LINKS = [["data", "Data"], ["architecture", "Architecture"], ["results", "Results"], ["compare", "Compare"], ["about", "About"]];
 
-// Keeps the section's anchor target in the document while its chunk loads, so
-// navbar links still land in the right place.
-function SectionPlaceholder({ id }) {
-  return <section id={id} aria-busy="true" className="min-h-[80vh]" />;
+function Nav() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
+  const next = theme === "dark" ? "light" : "dark";
+  const toggle = () => {
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage can be blocked (private window); the switch still works for this visit.
+    }
+    setTheme(next);
+  };
+  return (
+    <nav aria-label="Page" className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
+      <div className="wrap flex h-14 items-center justify-between gap-4 text-base sm:text-lg">
+        <a href="#top" className="plain hidden font-serif text-xl md:block">Field Mapping, Zambia</a>
+        <div className="flex flex-1 items-center justify-between gap-3 sm:gap-6 md:flex-none">
+          {LINKS.map(([id, label]) => <a key={id} href={`#${id}`} className="plain hover:underline">{label}</a>)}
+          <button type="button" onClick={toggle} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`} className="p-1">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
 }
 
-function Footer() {
+function About() {
   return (
-    <footer className="py-8 px-6 border-t border-slate-800 text-center text-slate-600 text-sm space-y-2">
-      <p>Satellite Agricultural Field Segmentation · UNet Fine-tuning · MappingAfrica Dataset</p>
-      <p>
-        By <span className="text-slate-400">Bikal Shrestha</span> ·{" "}
-        <a
-          href="https://github.com/bikal3/mappingafrica-unet"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-blue-400 hover:text-blue-300 underline"
-        >
-          GitHub Repository
-        </a>
-      </p>
+    <footer id="about" className="py-16 text-[#e7ede0] sm:py-20" style={{ background: "rgb(var(--footer))" }}>
+      <div className="wrap grid gap-12 md:grid-cols-2">
+        <div>
+          <h2>About</h2>
+          <p className="mt-5 max-w-[32rem]">
+            Built by Bikal Shrestha. The notebook, the evaluation scripts and this page are{" "}
+            <a href="https://github.com/bikal3/mappingafrica-unet">on GitHub</a>.
+          </p>
+        </div>
+        <div>
+          <h3>Data</h3>
+          <p className="mt-4 max-w-[32rem]">
+            <a href="https://github.com/agroimpacts/ftw-mappingafrica-integration">MappingAfrica</a>, versions 1.3.0 and
+            2.0.0: satellite tiles from 2017 to 2023 with labelled crop fields, using the Fields of The World classes.
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200">
-      <Navbar />
-      <HeroSection />
-      <Suspense fallback={<SectionPlaceholder id="dataset" />}>
-        <DatasetSection />
-      </Suspense>
-      <ArchitectureSection />
-      <FineTuneSection />
-      <Suspense fallback={<SectionPlaceholder id="results" />}>
-        <ResultsSection />
-      </Suspense>
-      <PredictionsGallery />
-      <Footer />
-    </div>
+    <>
+      <Nav />
+      <Hero />
+      <main>
+        <Problem />
+        <Data />
+        <Architecture />
+        <Results />
+        <Compare />
+      </main>
+      <About />
+    </>
   );
 }

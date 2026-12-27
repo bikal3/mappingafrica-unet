@@ -1,5 +1,5 @@
-// Single source of truth for figures the site displays in more than one place.
-// Keep in sync with demo/api/main.py and the evaluation notebook.
+// Figures typed in from the evaluation notebook. Keep in sync with
+// demo/api/main.py. Anything that can be measured lives in measured.json.
 
 export const SAMPLE_IDS = [
   "ZM1622949_2021-08", "ZM1634599_2021-08", "ZM1634645_2021-08", "ZM1656379_2021-08",
@@ -24,11 +24,6 @@ export const TRAINING_METRICS = {
   valLoss:   [0.5567, 0.5133, 0.4811, 0.4809, 0.4626, 0.4538, 0.4587, 0.4555, 0.4503, 0.4456],
   valAcc:    [0.7891, 0.8018, 0.8147, 0.8091, 0.8181, 0.8224, 0.8190, 0.8188, 0.8193, 0.8210],
   valMiou:   [0.3994, 0.4072, 0.4099, 0.4126, 0.4109, 0.4136, 0.4148, 0.4116, 0.4154, 0.4118],
-};
-
-export const FINAL_METRICS = {
-  pixelAccuracy: 0.8179,
-  miou: 0.4331,
 };
 
 // Segmentation classes. The colours MUST match CLASS_COLORS in
