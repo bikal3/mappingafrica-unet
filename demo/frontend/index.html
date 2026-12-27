@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141c16" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5ee" />
     <script>
       // Apply the saved theme, or light by default, before first paint so the page never flashes.
       (function () {
@@ -16,30 +16,30 @@
       })();
     </script>
 
-    <title>Satellite Agricultural Field Segmentation: UNet on MappingAfrica</title>
+    <title>Drawing Zambia's fields from orbit: a U-Net on MappingAfrica</title>
     <meta
       name="description"
-      content="Fine-tuning a UNet segmentation model on the MappingAfrica dataset to map agricultural fields in Zambia from 4-channel satellite imagery. 81.79% pixel accuracy, 43.31% mIoU, with 50 test predictions you can compare against ground truth."
+      content="See inside a U-Net that maps crop fields in Zambia from satellite images: what each layer sees, where it works, where it fails, and all 50 test tiles to compare with the labels."
     />
     <link rel="canonical" href="https://bikal3.github.io/mappingafrica-unet/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bikal3.github.io/mappingafrica-unet/" />
-    <meta property="og:title" content="Satellite Agricultural Field Segmentation" />
+    <meta property="og:title" content="Drawing Zambia's fields from orbit" />
     <meta
       property="og:description"
-      content="UNet fine-tuned on MappingAfrica to map agricultural fields in Zambia: 81.79% pixel accuracy, 43.31% mIoU, 50 test predictions."
+      content="See inside a U-Net that maps crop fields in Zambia: what each layer sees, where it works and where it fails."
     />
     <meta property="og:image" content="https://bikal3.github.io/mappingafrica-unet/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A satellite tile beside its ground-truth and UNet-predicted field segmentation masks." />
+    <meta property="og:image:alt" content="A satellite tile beside its labelled fields and the network's prediction." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Satellite Agricultural Field Segmentation" />
+    <meta name="twitter:title" content="Drawing Zambia's fields from orbit" />
     <meta
       name="twitter:description"
-      content="UNet fine-tuned on MappingAfrica to map agricultural fields in Zambia: 81.79% pixel accuracy, 43.31% mIoU, 50 test predictions."
+      content="See inside a U-Net that maps crop fields in Zambia: what each layer sees, where it works and where it fails."
     />
     <meta name="twitter:image" content="https://bikal3.github.io/mappingafrica-unet/og-image.png" />
   </head>
