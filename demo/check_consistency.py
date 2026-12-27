@@ -6,6 +6,8 @@ the image files it ships.
 Every check here corresponds to a defect the site actually had: the class
 legend declaring colours the mask PNGs did not contain, the class shares being
 inverted, and the sample list being hand-maintained in three files at once.
+The scores on the page are derived from measured.json, so its per-tile pixel
+counts are recounted here from the masks.
 
 Run from anywhere:
   python demo/check_consistency.py
@@ -19,9 +21,11 @@ import json
 import os
 import subprocess
 import sys
+from collections import Counter
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND = os.path.join(BASE, "demo", "frontend")
+MEASURED = os.path.join(FRONTEND, "src", "data", "measured.json")
 JS_DATA = os.path.join(FRONTEND, "src", "data", "project.js")
 API_PY = os.path.join(BASE, "demo", "api", "main.py")
 CONVERT_PY = os.path.join(BASE, "demo", "convert_images.py")
@@ -162,6 +166,24 @@ def main():
     except ImportError:
         skip("mask colours and class shares", "Pillow not installed")
     else:
+        measured = json.load(open(MEASURED, encoding="utf-8"))
+        ids = {tuple(c): i for i, c in api["CLASS_COLORS"].items()}
+        check("measured.json covers exactly the listed samples",
+              set(measured["tileCounts"]) == set(js["SAMPLE_IDS"]))
+        wrong = []
+        for sid, declared in measured["tileCounts"].items():
+            label, pred = (
+                Image.open(os.path.join(IMAGES, kind, sid + EXT)).convert("RGB").tobytes()
+                for kind in ("labels", "predictions"))
+            pairs = Counter(zip(zip(*[iter(label)] * 3), zip(*[iter(pred)] * 3)))
+            counts = [0] * 9
+            for (a, b), n in pairs.items():
+                counts[3 * ids.get(a, 0) + ids.get(b, 0)] += n
+            if counts != declared:
+                wrong.append(sid)
+        check("per-tile scores in measured.json match the masks", not wrong,
+              f"{len(wrong)} differ: {wrong[:3]}")
+
         allowed = {tuple(hex_to_rgb(c["color"])) for c in js["CLASS_LEGEND"]}
         totals = {c["id"]: 0 for c in js["CLASS_LEGEND"]}
         pixels = 0
